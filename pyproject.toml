@@ -1,0 +1,41 @@
+[project]
+name = "facade-bio-inpainting"
+version = "0.1.0"
+description = "Inpainting of biological corrosion (mold) on facade photos: data, models and evaluation"
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "torch>=2.5",
+    "torchvision>=0.20",
+    "numpy",
+    "pillow",
+    "opencv-python-headless",
+    "scikit-image",
+    "scipy",
+    "pandas",
+    "pyyaml",
+    "matplotlib",
+    "tqdm",
+    "tabulate",
+    "lpips",          # LPIPS (AlexNet)
+    "pytorch-fid",    # InceptionV3 for FID/KID
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+# PyTorch with CUDA 12.6 (RTX 2060 Super) on Linux and Windows; plain PyPI wheels on macOS.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu126", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }]
+torchvision = [{ index = "pytorch-cu126", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv]
+package = false   # a collection of scripts, not an installable library
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

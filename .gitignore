@@ -1,0 +1,18 @@
+# data, weights and results stay out of the repository
+/data/
+/results/
+/weights/
+/checkpoints/
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+/reports/
+configs/local.yaml
+
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
